@@ -1,0 +1,35 @@
+name: Build & Self-Test
+
+on:
+  push:
+    branches: [ main, master ]
+  pull_request:
+    branches: [ main, master ]
+
+jobs:
+  build:
+    runs-on: windows-latest
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup .NET 8
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: 8.0.x
+
+      - name: Restore & Build (Release)
+        run: dotnet build AgyBoot.csproj -c Release
+
+      - name: Run Self-Test
+        run: .\bin\Release\net8.0-windows\AgyBoot.exe --self-test
+
+      - name: Publish Release Bundle
+        run: dotnet publish AgyBoot.csproj -c Release --no-build -o publish
+
+      - name: Upload Artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: AgyBoot-win-x64
+          path: publish/
