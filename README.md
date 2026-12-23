@@ -1,9 +1,11 @@
-# Antigravity Hyperboot (AgyBoot)
+# 反重力动画启动器 (AgyBoot)
+
+**简体中文** | [English](README.en.md)
 
 专为 **Google Antigravity** 打造的沉浸式启动动画引导器与 **Windows DWM 实时窗口无缝交接**系统。
 
 > 📖 **完整使用与定制手册**：请参阅 [USAGE.md](USAGE.md)（含动画关键帧配置、热启动策略、快捷方式接管与 CLI 参数说明）。  
-> 🎨 **客户端立绘与毛玻璃美化**：界面美化已拆分为独立项目 **`agy-themer`** 插件；AgyBoot 在拉起 Antigravity 时会保留并自动附加 `--remote-debugging-port=0` 调试端口参数，可与 `agy-themer` 无缝配合。
+> 🎨 **客户端立绘与毛玻璃美化**：界面美化已拆分为独立项目 [**`agy-themer`**](https://github.com/kudohane/agy-themer) 插件；AgyBoot 在拉起 Antigravity 时会保留并自动附加 `--remote-debugging-port=0` 调试端口参数，可与 `agy-themer` 无缝配合。
 
 ---
 
@@ -93,6 +95,17 @@ AgyBoot/
 
 ---
 
-## License
+## 致谢与贡献 (Credits & Contributors)
 
-[MIT](LICENSE)
+* **灵感参考**：本项目在 DWM 启动过渡与引导设计思路上参考了 [yushua0808-cpu/dragon-codex-boot](https://github.com/yushua0808-cpu/dragon-codex-boot)，在此向原作者表示感谢！
+* **项目贡献者**：
+  * **[@kudohane](https://github.com/kudohane)** — 项目发起人、核心创意、体验设计与方向主导
+  * **Gemini** — 代码实现、架构重构与开源工程维护
+
+---
+
+## License & 免责声明
+
+* **代码协议**：本项目源代码基于 [MIT License](LICENSE) 开源。
+* **媒体素材**：仓库内的启动视频等媒体资源（如 `media/startup.mp4`）仅作项目展示与个人学习演示用途，其原版权归对应权利人所有，不随代码一并授予商业使用或二次倒卖许可；如需公开发布衍生版本，建议替换为自有授权素材。
+* **非官方声明**：本项目为独立的第三方社区工具，与 Google LLC 及 Google Antigravity 官方团队无任何隶属、合作或官方背书关系。使用本软件所涉及的风险由使用者自行承担。
