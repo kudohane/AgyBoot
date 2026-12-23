@@ -51,19 +51,26 @@ namespace AgyBoot.Core
                 WorkingDirectory = Environment.CurrentDirectory
             };
 
-            bool hasRemoteDebug = false;
+            bool hasRemoteDebugPort = false;
+            bool hasRemoteDebugAddress = false;
             if (args != null && args.Length > 0)
             {
                 foreach (var arg in args)
                 {
-                    if (arg.Contains("remote-debugging-port")) hasRemoteDebug = true;
+                    if (arg.Contains("remote-debugging-port")) hasRemoteDebugPort = true;
+                    if (arg.Contains("remote-debugging-address")) hasRemoteDebugAddress = true;
                     startInfo.ArgumentList.Add(arg);
                 }
             }
 
-            if (!hasRemoteDebug)
+            if (!hasRemoteDebugPort)
             {
                 startInfo.ArgumentList.Add("--remote-debugging-port=0");
+            }
+
+            if (!hasRemoteDebugAddress)
+            {
+                startInfo.ArgumentList.Add("--remote-debugging-address=127.0.0.1");
             }
 
             return Process.Start(startInfo);
